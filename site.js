@@ -1,3 +1,8 @@
+// Page language: Spanish at the root, English in /en/.
+const english=document.documentElement.lang==='en';
+// Keep the visitor in the same section when switching language.
+document.querySelectorAll('.lang-switch a').forEach(a=>a.addEventListener('click',()=>{a.hash=location.hash;}));
+
 // Mobile menu
 const menu=document.querySelector('#menu');const nav=document.querySelector('#nav');
 const setMenu=open=>{menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open);menu.querySelector('span').textContent=open?'−':'+';};
@@ -57,7 +62,7 @@ if(subnavLinks.length&&'IntersectionObserver' in window){
 document.querySelectorAll('.reels-grid').forEach((track,index)=>{
  track.id ||= 'video-track-'+index;
  const controls=document.createElement('div');controls.className='gallery-controls';
- controls.innerHTML='<span>Deslizá para explorar todos los videos</span><div><button type="button" aria-label="Videos anteriores"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg></button><button type="button" aria-label="Más videos"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div>';
+ controls.innerHTML='<span>'+(english?'Swipe to explore all the videos':'Deslizá para explorar todos los videos')+'</span><div><button type="button" aria-label="'+(english?'Previous videos':'Videos anteriores')+'"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M19 12H5M11 6l-6 6 6 6\"/></svg></button><button type="button" aria-label="'+(english?'More videos':'Más videos')+'"><svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button></div>';
  track.before(controls);const [prev,next]=controls.querySelectorAll('button');
  [prev,next].forEach(b=>b.setAttribute('aria-controls',track.id));
  const update=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-3;};
@@ -69,7 +74,7 @@ document.querySelectorAll('.reels-grid').forEach((track,index)=>{
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO')document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause();});},true);
 
 // Local-only cover selection, without changing or trimming the video.
-if(['localhost','127.0.0.1'].includes(location.hostname)){
+if(!english&&['localhost','127.0.0.1'].includes(location.hostname)){
  document.querySelectorAll('.reel video').forEach(video=>{
  const key='portfolio-cover:'+video.querySelector('source').getAttribute('src');
  try{const saved=localStorage.getItem(key);if(saved)video.poster=saved;}catch{}
@@ -84,7 +89,7 @@ if(['localhost','127.0.0.1'].includes(location.hostname)){
 document.querySelectorAll('.film-play').forEach(button=>button.addEventListener('click',()=>{
  const box=button.closest('.film-media');const frame=document.createElement('iframe');
  frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.yt+'?autoplay=1&rel=0&modestbranding=1';
- frame.title=button.getAttribute('aria-label').replace('Reproducir ','');
+ frame.title=button.getAttribute('aria-label').replace(/^(Reproducir|Play) /,'');
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
  box.classList.add('is-playing');box.append(frame);frame.focus();
 }));
