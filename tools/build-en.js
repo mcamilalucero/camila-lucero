@@ -30,9 +30,10 @@ for (const f of fs.readdirSync(root).filter(f => f.endsWith('.html'))) {
   h = h.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, m => `<x-keep-${kept.push(m) - 1}>`);
   h = h.replace(/<div class="lang-switch"[\s\S]*?<\/div>/, m => `<x-keep-${kept.push(m.replace(/<a[\s\S]*<\/a>/, `<a href="../${f}" lang="es" hreflang="es" aria-label="Ver en español">ES</a><span aria-current="true">EN</span>`).replace(/<span aria-current="true">ES<\/span>/, '').replace('Idioma', 'Language')) - 1}>`);
   h = h.replace('Fotografía<br>de producto', 'Product<br>photography').replace('Product<br>photography', '<x-pp>');
+  h = h.replace('Audio<br>visual', '<x-film>');
   h = h.replace(/>([^<]+)</g, (_, t) => '>' + tr(t) + '<');
   h = h.replace(/(\s(?:alt|aria-label|title|placeholder|content)=")([^"]*)"/g, (_, a, t) => a + tr(t) + '"');
-  h = h.replace('<x-pp>', 'Product<br>photography').replace(/<x-keep-(\d+)>/g, (_, i) => kept[i]);
+  h = h.replace('<x-film>', 'Film').replace('<x-pp>', 'Product<br>photography').replace(/<x-keep-(\d+)>/g, (_, i) => kept[i]);
   h = h.replace(/(src|href|poster)="(media\/|styles\.css|site\.js)/g, '$1="../$2');
   h = h.replace('<html lang="es">', '<html lang="en">').replace('content="es_AR"', 'content="en_US"');
   const page = f === 'index.html' ? '' : f;
