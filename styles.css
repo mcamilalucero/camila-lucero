@@ -190,3 +190,6 @@ html{scroll-padding-top:180px}
 .cover-photo-dark .project-image{width:47%;-webkit-mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.12) 14%,rgba(0,0,0,.5) 32%,rgba(0,0,0,.88) 50%,#000 64%);mask-image:linear-gradient(to right,transparent,rgba(0,0,0,.12) 14%,rgba(0,0,0,.5) 32%,rgba(0,0,0,.88) 50%,#000 64%)}.cover-photo-dark .asset-note{max-width:48%}
 @media(max-width:1000px){.project-pair .cover-photo-dark .cover-title{font-size:40px}.cover-photo-dark .cover-title span{max-width:150px}}
 @media(max-width:540px){.cover-photo-dark .project-image{width:42%}.project-pair .cover-photo-dark .cover-title{font-size:41px}}
+/* Skills: the four cards share rows (number, title, text, tools), so the lines above the tools always align */
+@supports(grid-template-rows:subgrid){.skills-grid{row-gap:0}.skills-grid article{display:grid;grid-template-rows:subgrid;grid-row:span 4;align-content:start}.skills-grid article .tools{margin-top:0}
+@media(max-width:1000px){.skills-grid article{padding-bottom:35px}}}
