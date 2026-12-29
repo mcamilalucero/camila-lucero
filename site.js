@@ -93,3 +93,35 @@ document.querySelectorAll('.film-play').forEach(button=>button.addEventListener(
  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;
  box.classList.add('is-playing');box.append(frame);frame.focus();
 }));
+
+// Eventos de video para Google Tag Manager (GA4)
+const videosRegistrados = new Set();
+
+function registrarVideo(id, titulo) {
+  if (videosRegistrados.has(id)) return; // una vez por carga de página
+  videosRegistrados.add(id);
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'portfolio_video_play',
+    video_id: id,
+    video_title: titulo,
+    page_path: location.pathname
+  });
+}
+
+// Videos HTML5 de los proyectos
+document.addEventListener('play', e => {
+  const video = e.target;
+  if (video.tagName !== 'VIDEO') return;
+  const fuente = video.querySelector('source');
+  const id = fuente ? fuente.getAttribute('src') : video.currentSrc;
+  registrarVideo(id, video.getAttribute('aria-label') || id);
+}, true);
+
+// Películas de YouTube (audiovisual)
+document.querySelectorAll('.film-play').forEach(button => {
+  button.addEventListener('click', () => {
+    registrarVideo('youtube:' + button.dataset.yt,
+      button.getAttribute('aria-label').replace(/^(Reproducir|Play) /, ''));
+  });
+});
